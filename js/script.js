@@ -1,0 +1,278 @@
+/*
+ * JSON-driven portfolio.
+ * Loads data/portfolio.json, then renders every section from that object.
+ * All text from the JSON is inserted with textContent (never innerHTML),
+ * so the data cannot inject markup.
+ */
+'use strict';
+
+const DATA_URL = 'data/portfolio.json';
+
+/* ---------- Small DOM helpers ---------- */
+
+/**
+ * Create an element.
+ * @param {string} tag
+ * @param {{className?: string, text?: string, attrs?: Object<string,string>}} [options]
+ * @param {Node[]} [children]
+ */
+function el(tag, options = {}, children = []) {
+  const node = document.createElement(tag);
+  if (options.className) node.className = options.className;
+  if (options.text !== undefined && options.text !== null) node.textContent = String(options.text);
+  if (options.attrs) {
+    Object.entries(options.attrs).forEach(([name, value]) => {
+      if (value !== undefined && value !== null) node.setAttribute(name, String(value));
+    });
+  }
+  children.forEach((child) => child && node.appendChild(child));
+  return node;
+}
+
+/** Allow only http(s), mailto, tel and relative URLs; anything else becomes inert. */
+function safeUrl(url) {
+  const value = String(url || '').trim();
+  if (/^(https?:|mailto:|tel:)/i.test(value)) return value;
+  if (value && !/^[a-z][a-z0-9+.-]*:/i.test(value) && !value.startsWith('/') && !value.startsWith('\\')) return value;
+  return '';
+}
+
+/** Build a link; external links open in a new tab safely. */
+function link(url, text, className, label) {
+  const href = safeUrl(url);
+  const attrs = { href: href || undefined, 'aria-label': label };
+  if (/^https?:/i.test(href)) {
+    attrs.target = '_blank';
+    attrs.rel = 'noopener noreferrer';
+  }
+  return el('a', { className, text, attrs });
+}
+
+/** Turn a value that may be a string or an array into an array. */
+function asArray(value) {
+  if (Array.isArray(value)) return value;
+  if (value === undefined || value === null || value === '') return [];
+  return [value];
+}
+
+const byId = (id) => document.getElementById(id);
+
+/* ---------- Section renderers ---------- */
+
+function renderHeader(info) {
+  const brand = document.querySelector('[data-field="brand"]');
+  brand.textContent = info.fullName;
+  document.title = `${info.fullName} | ${info.role}`;
+}
+
+function renderHero(info) {
+  const photo = byId('hero-photo');
+  photo.replaceChildren(
+    el('img', {
+      attrs: {
+        src: safeUrl(info.profileImage),
+        alt: info.profileImageAlt || info.fullName,
+        width: 800,
+        height: 800,
+        decoding: 'async'
+      }
+    })
+  );
+  byId('hero-role').textContent = info.role;
+  byId('hero-name').textContent = info.fullName;
+  byId('hero-tagline').textContent = info.tagline;
+
+  const actions = byId('hero-actions');
+  actions.replaceChildren(link(info.ctaLink, info.ctaText, 'btn btn--primary'));
+}
+
+/** about may be an object {intro, background, interests[], goals} or an array of such parts. */
+function renderAbout(about) {
+  const container = byId('about-content');
+  const parts = Array.isArray(about) ? about : [about];
+  const blocks = [];
+
+  parts.forEach((part) => {
+    if (typeof part === 'string') {
+      blocks.push(el('p', { text: part }));
+      return;
+    }
+    if (part.intro) blocks.push(el('p', { className: 'about__intro', text: part.intro }));
+    if (part.background) blocks.push(el('p', { text: part.background }));
+
+    const interests = asArray(part.interests);
+    if (interests.length) {
+      blocks.push(
+        el('article', { className: 'about__card' }, [
+          el('h3', { text: 'Interests' }),
+          el('ul', { className: 'tag-list' }, interests.map((item) => el('li', { className: 'tag', text: item })))
+        ])
+      );
+    }
+    asArray(part.goals).forEach((goal, index) => {
+      blocks.push(
+        el('article', { className: 'about__card' }, [
+          index === 0 ? el('h3', { text: 'Goals' }) : null,
+          el('p', { text: goal })
+        ])
+      );
+    });
+  });
+
+  container.replaceChildren(...blocks);
+}
+
+function renderSkills(skills) {
+  const cards = asArray(skills).map((group) =>
+    el('article', { className: 'card skill-card' }, [
+      el('h3', { className: 'skill-card__title', text: group.category }),
+      el('ul', { className: 'tag-list' }, asArray(group.items).map((item) => el('li', { className: 'tag', text: item })))
+    ])
+  );
+  byId('skills-list').replaceChildren(...cards);
+}
+
+function renderProjects(projects) {
+  const cards = asArray(projects).map((project) => {
+    const technologies = asArray(project.technologies);
+    const category = project.category || 'Other';
+    const card = el('article', { className: 'card project-card' }, [
+      el('img', {
+        className: 'project-card__image',
+        attrs: {
+          src: safeUrl(project.image),
+          alt: project.imageAlt || project.title,
+          width: 800,
+          height: 500,
+          loading: 'lazy',
+          decoding: 'async'
+        }
+      }),
+      el('div', { className: 'project-card__body' }, [
+        el('p', { className: 'project-card__category', text: category }),
+        el('h3', { className: 'project-card__title', text: project.title }),
+        el('p', { className: 'project-card__text', text: project.description }),
+        el('ul', { className: 'tag-list', attrs: { 'aria-label': 'Technologies used' } },
+          technologies.map((tech) => el('li', { className: 'tag tag--small', text: tech }))),
+        link(project.link, 'View on GitHub', 'btn btn--ghost', `View ${project.title} on GitHub`)
+      ])
+    ]);
+    card.dataset.category = category;
+    card.dataset.search = [project.title, project.description, category, ...technologies].join(' ').toLowerCase();
+    return card;
+  });
+  byId('projects-list').replaceChildren(...cards);
+}
+
+function renderEducation(education) {
+  const items = asArray(education).map((record) =>
+    el('li', { className: 'timeline__item' }, [
+      el('article', { className: 'card' }, [
+        el('p', { className: 'timeline__years', text: record.years }),
+        el('h3', { text: record.program }),
+        el('p', { className: 'timeline__school', text: record.institution }),
+        el('p', { text: record.description })
+      ])
+    ])
+  );
+  byId('education-list').replaceChildren(...items);
+}
+
+function socialItems(socialLinks) {
+  return asArray(socialLinks).map((item) =>
+    el('li', {}, [
+      (() => {
+        const a = link(item.url, '', 'social-link', `${item.label} profile`);
+        a.append(
+          el('span', { className: 'social-link__icon', text: item.icon || item.label.charAt(0), attrs: { 'aria-hidden': 'true' } }),
+          el('span', { className: 'social-link__label', text: item.label })
+        );
+        return a;
+      })()
+    ])
+  );
+}
+
+function renderContact(info, socialLinks) {
+  const email = info.email ? link(`mailto:${info.email}`, info.email, 'contact__email') : null;
+  byId('contact-content').replaceChildren(
+    el('p', { className: 'contact__lead', text: info.ctaText ? `${info.ctaText}: send me an email or find me online.` : '' }),
+    email ? el('p', {}, [email]) : null,
+    info.location ? el('p', { className: 'contact__location', text: info.location }) : null,
+    el('ul', { className: 'social-list', attrs: { 'aria-label': 'Social profiles' } }, socialItems(socialLinks))
+  );
+}
+
+function renderFooter(info, socialLinks) {
+  byId('footer-text').textContent = `© ${new Date().getFullYear()} ${info.footerText || info.fullName}`;
+  byId('footer-social').replaceChildren(...socialItems(socialLinks));
+}
+
+/** Render every section from the loaded data object. */
+function renderPortfolio(data) {
+  const info = data.personalInfo || {};
+  renderHeader(info);
+  renderHero(info);
+  renderAbout(info.about || {});
+  renderSkills(data.skills);
+  renderProjects(data.projects);
+  renderEducation(data.education);
+  renderContact(info, data.socialLinks);
+  renderFooter(info, data.socialLinks);
+}
+
+/* ---------- Loading, error and retry ---------- */
+
+function showLoading() {
+  const status = byId('status');
+  status.hidden = false;
+  status.replaceChildren(
+    el('p', { className: 'status__loading' }, [
+      el('span', { className: 'spinner', attrs: { 'aria-hidden': 'true' } }),
+      document.createTextNode(' Loading portfolio…')
+    ])
+  );
+}
+
+function showError(error) {
+  const status = byId('status');
+  const retry = el('button', { className: 'btn btn--primary', text: 'Retry', attrs: { type: 'button' } });
+  retry.addEventListener('click', loadPortfolio);
+  status.hidden = false;
+  status.replaceChildren(
+    el('div', { className: 'status__error', attrs: { role: 'alert' } }, [
+      el('h2', { text: 'Sorry, the portfolio could not be loaded.' }),
+      el('p', { text: 'Please check your connection and try again. If you opened index.html directly from your computer, run it through a local web server instead.' }),
+      el('p', { className: 'status__detail', text: `Details: ${error.message}` }),
+      retry
+    ])
+  );
+  retry.focus();
+}
+
+function setSectionsVisible(visible) {
+  document.querySelectorAll('main > section:not(#status)').forEach((section) => {
+    section.hidden = !visible;
+  });
+}
+
+async function loadPortfolio() {
+  showLoading();
+  setSectionsVisible(false);
+  try {
+    const response = await fetch(DATA_URL, { cache: 'no-cache' });
+    if (!response.ok) {
+      throw new Error(`Request for ${DATA_URL} failed with status ${response.status} ${response.statusText}`.trim());
+    }
+    const data = await response.json();
+    renderPortfolio(data);
+    setSectionsVisible(true);
+    byId('status').hidden = true;
+    document.dispatchEvent(new CustomEvent('portfolio:rendered', { detail: data }));
+  } catch (error) {
+    console.warn('Portfolio data could not be loaded:', error);
+    showError(error);
+  }
+}
+
+document.addEventListener('DOMContentLoaded', loadPortfolio);
