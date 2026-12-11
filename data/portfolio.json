@@ -1,0 +1,98 @@
+{
+  "personalInfo": {
+    "fullName": "James David Apit",
+    "role": "BS Information Technology Student",
+    "tagline": "I build practical, accessible web applications and enjoy turning everyday campus problems into small, working software prototypes.",
+    "ctaText": "Get in touch",
+    "ctaLink": "mailto:jamesdavid.apit@carsu.edu.ph",
+    "profileImage": "images/profile.jpg",
+    "profileImageAlt": "Portrait of James David Apit, a BSIT student at Caraga State University",
+    "email": "jamesdavid.apit@carsu.edu.ph",
+    "location": "Butuan City, Philippines",
+    "about": {
+      "intro": "Hi, I'm James, a Bachelor of Science in Information Technology student at Caraga State University. I like learning by building: most of what I know about the web came from class exercises that I kept improving after the deadline.",
+      "background": "My coursework has covered web development, database design, programming fundamentals, and computer networking. Outside of class I practice with small personal prototypes, read documentation, and use Git and GitHub to keep track of my progress.",
+      "interests": [
+        "Front-end development and responsive design",
+        "REST APIs and relational databases",
+        "Computer vision with Python and OpenCV",
+        "Web accessibility and usability",
+        "Software for campus and student services"
+      ],
+      "goals": "In the short term I want to finish my degree with a strong capstone project and land an internship as a junior web developer. Long term, I want to build reliable systems that make school and local business processes simpler for the people who use them."
+    },
+    "footerText": "James David Apit. IT 110 Final Project, built with HTML, CSS, JavaScript and JSON."
+  },
+  "socialLinks": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/nurbout-student",
+      "icon": "GH"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/james-david-apit",
+      "icon": "in"
+    },
+    {
+      "label": "Facebook",
+      "url": "https://www.facebook.com/jamesdavid.apit",
+      "icon": "f"
+    }
+  ],
+  "skills": [
+    {
+      "category": "Frontend",
+      "items": ["HTML5", "CSS3 (Flexbox and Grid)", "JavaScript (ES6+)", "Responsive Design", "Vue and Nuxt basics"]
+    },
+    {
+      "category": "Backend and Databases",
+      "items": ["PHP", "Node.js and NestJS", "REST API design", "MySQL", "PostgreSQL"]
+    },
+    {
+      "category": "Programming Languages",
+      "items": ["Python", "JavaScript", "TypeScript", "Java", "C++"]
+    },
+    {
+      "category": "Tools and Networking",
+      "items": ["Git and GitHub", "Visual Studio Code", "Figma", "Cisco Packet Tracer", "Linux command line"]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Caraga State University",
+      "program": "Bachelor of Science in Information Technology",
+      "years": "2023 - Present",
+      "description": "Coursework in web systems and technologies, database management, object-oriented programming, data structures, networking, and systems analysis and design."
+    }
+  ],
+  "projects": [
+    {
+      "title": "Boarding House Management Web App",
+      "description": "A class exercise for managing a small boarding house: landlords can record rooms, tenants, and monthly payments, and see which rooms are vacant. Built to practice CRUD operations, form validation, and relational database design.",
+      "image": "images/project1.jpg",
+      "imageAlt": "Dashboard mock-up of the boarding house app showing a grid of rooms marked occupied or vacant",
+      "technologies": ["PHP", "MySQL", "HTML5", "CSS3", "JavaScript"],
+      "link": "https://github.com/nurbout-student/boarding-house-management",
+      "category": "Web App"
+    },
+    {
+      "title": "Shape and Color Sorter Prototype",
+      "description": "A prototype that uses a webcam and OpenCV to detect simple objects, classify them by shape (circle, square, triangle) and color, and print the sorting decision. Made as a learning exercise in image processing; it was tested only on a desk setup with controlled lighting.",
+      "image": "images/project2.jpg",
+      "imageAlt": "Illustration of red, green and blue circles, squares and triangles being sorted into labelled bins",
+      "technologies": ["Python", "OpenCV", "NumPy"],
+      "link": "https://github.com/nurbout-student/shape-color-sorter",
+      "category": "Computer Vision"
+    },
+    {
+      "title": "Campus Merchandise Pre-Order System (Prototype)",
+      "description": "A team prototype for pre-ordering university merchandise. Students browse items, submit a pre-order with a payment receipt, and an officer verifies it before the item is claimed with a code. I worked on the REST API and database design as part of a two-person team.",
+      "image": "images/project3.jpg",
+      "imageAlt": "Mock-up of a merchandise catalog page showing a university shirt, a lanyard and a tote bag with prices",
+      "technologies": ["TypeScript", "NestJS", "PostgreSQL", "REST API", "Nuxt"],
+      "link": "https://github.com/nurbout-student/unimerch",
+      "category": "Full-Stack"
+    }
+  ]
+}
