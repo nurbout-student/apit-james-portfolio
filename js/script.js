@@ -88,38 +88,39 @@ function renderHero(info) {
 
 /** about may be an object {intro, background, interests[], goals} or an array of such parts. */
 function renderAbout(about) {
-  const container = byId('about-content');
   const parts = Array.isArray(about) ? about : [about];
-  const blocks = [];
+  const text = el('div', { className: 'about__text' });
+  const cards = el('div', { className: 'about__cards' });
 
   parts.forEach((part) => {
     if (typeof part === 'string') {
-      blocks.push(el('p', { text: part }));
+      text.append(el('p', { text: part }));
       return;
     }
-    if (part.intro) blocks.push(el('p', { className: 'about__intro', text: part.intro }));
-    if (part.background) blocks.push(el('p', { text: part.background }));
+    if (part.intro) text.append(el('p', { className: 'about__intro', text: part.intro }));
+    if (part.background) text.append(el('p', { text: part.background }));
 
     const interests = asArray(part.interests);
     if (interests.length) {
-      blocks.push(
+      cards.append(
         el('article', { className: 'about__card' }, [
           el('h3', { text: 'Interests' }),
           el('ul', { className: 'tag-list' }, interests.map((item) => el('li', { className: 'tag', text: item })))
         ])
       );
     }
-    asArray(part.goals).forEach((goal, index) => {
-      blocks.push(
+    const goals = asArray(part.goals);
+    if (goals.length) {
+      cards.append(
         el('article', { className: 'about__card' }, [
-          index === 0 ? el('h3', { text: 'Goals' }) : null,
-          el('p', { text: goal })
+          el('h3', { text: 'Goals' }),
+          ...goals.map((goal) => el('p', { text: goal }))
         ])
       );
-    });
+    }
   });
 
-  container.replaceChildren(...blocks);
+  byId('about-content').replaceChildren(text, cards);
 }
 
 function renderSkills(skills) {
@@ -275,4 +276,188 @@ async function loadPortfolio() {
   }
 }
 
-document.addEventListener('DOMContentLoaded', loadPortfolio);
+/* ---------- Interaction 1: mobile hamburger menu ---------- */
+
+function initMobileMenu() {
+  const toggle = document.querySelector('.nav__toggle');
+  const menu = byId('nav-menu');
+
+  const setOpen = (open) => {
+    toggle.setAttribute('aria-expanded', String(open));
+    menu.classList.toggle('is-open', open);
+  };
+
+  toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  menu.addEventListener('click', (event) => {
+    if (event.target.closest('a')) setOpen(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener('click', (event) => {
+    if (!event.target.closest('.nav')) setOpen(false);
+  });
+  window.matchMedia('(min-width: 901px)').addEventListener('change', (event) => {
+    if (event.matches) setOpen(false);
+  });
+}
+
+/* ---------- Interaction 2: dark / light mode (saved in localStorage) ---------- */
+
+const THEME_KEY = 'portfolio-theme';
+
+function readSavedTheme() {
+  try {
+    return localStorage.getItem(THEME_KEY);
+  } catch (error) {
+    return null; // storage can be blocked (private mode); fall back to the OS setting
+  }
+}
+
+function initThemeToggle() {
+  const button = document.querySelector('.theme-toggle');
+  const label = button.querySelector('.visually-hidden');
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+  const currentTheme = () => readSavedTheme() || (prefersDark.matches ? 'dark' : 'light');
+
+  const apply = (theme) => {
+    document.documentElement.setAttribute('data-theme', theme);
+    const dark = theme === 'dark';
+    button.setAttribute('aria-pressed', String(dark));
+    label.textContent = dark ? 'Switch to light mode' : 'Switch to dark mode';
+    button.title = label.textContent;
+  };
+
+  apply(currentTheme());
+
+  button.addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    try {
+      localStorage.setItem(THEME_KEY, next);
+    } catch (error) {
+      /* the choice still applies for this visit */
+    }
+    apply(next);
+  });
+
+  // Follow the OS setting live until the visitor makes a choice of their own.
+  prefersDark.addEventListener('change', () => {
+    if (!readSavedTheme()) apply(currentTheme());
+  });
+}
+
+/* ---------- Interaction 3: project category filter + search ---------- */
+
+const projectFilter = { category: 'All', query: '' };
+
+function applyProjectFilter() {
+  const cards = document.querySelectorAll('#projects-list .project-card');
+  let shown = 0;
+  cards.forEach((card) => {
+    const matchesCategory = projectFilter.category === 'All' || card.dataset.category === projectFilter.category;
+    const matchesQuery = !projectFilter.query || card.dataset.search.includes(projectFilter.query);
+    const visible = matchesCategory && matchesQuery;
+    card.hidden = !visible;
+    if (visible) shown += 1;
+  });
+  byId('projects-empty').hidden = shown > 0;
+}
+
+/** Filter buttons are built from the unique categories found in the data. */
+function buildProjectFilters(projects) {
+  const categories = ['All', ...new Set(asArray(projects).map((p) => p.category || 'Other'))];
+  if (!categories.includes(projectFilter.category)) projectFilter.category = 'All';
+
+  const buttons = categories.map((category) => {
+    const button = el('button', {
+      className: 'filter-btn',
+      text: category,
+      attrs: { type: 'button', 'aria-pressed': String(category === projectFilter.category) }
+    });
+    button.addEventListener('click', () => {
+      projectFilter.category = category;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+      applyProjectFilter();
+    });
+    return button;
+  });
+  byId('project-filters').replaceChildren(...buttons);
+  applyProjectFilter();
+}
+
+function initProjectSearch() {
+  const form = byId('project-tools');
+  const input = byId('project-search');
+  form.addEventListener('submit', (event) => event.preventDefault());
+  input.addEventListener('input', () => {
+    projectFilter.query = input.value.trim().toLowerCase();
+    applyProjectFilter();
+  });
+}
+
+/* ---------- Interaction 4: back-to-top button ---------- */
+
+function initBackToTop() {
+  const button = byId('back-to-top');
+  const update = () => {
+    button.hidden = window.scrollY < 500;
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+  button.addEventListener('click', () => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    byId('main').focus({ preventScroll: true });
+  });
+}
+
+/* ---------- Interaction 5: active nav link (IntersectionObserver) ---------- */
+
+let sectionObserver = null;
+
+function initActiveNav() {
+  if (!('IntersectionObserver' in window)) return;
+  const links = Array.from(document.querySelectorAll('.nav__link'));
+  const setActive = (id) => {
+    links.forEach((a) => {
+      const active = a.getAttribute('href') === `#${id}`;
+      a.classList.toggle('is-active', active);
+      if (active) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+  };
+
+  if (sectionObserver) sectionObserver.disconnect();
+  sectionObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) setActive(entry.target.id);
+      });
+    },
+    { rootMargin: '-45% 0px -50% 0px' }
+  );
+  links.forEach((a) => {
+    const section = document.querySelector(a.getAttribute('href'));
+    if (section) sectionObserver.observe(section);
+  });
+}
+
+/* ---------- Start up ---------- */
+
+document.addEventListener('DOMContentLoaded', () => {
+  initThemeToggle();
+  initMobileMenu();
+  initProjectSearch();
+  initBackToTop();
+  loadPortfolio();
+});
+
+// Features that depend on rendered content run after each successful load.
+document.addEventListener('portfolio:rendered', (event) => {
+  buildProjectFilters(event.detail.projects);
+  initActiveNav();
+});
