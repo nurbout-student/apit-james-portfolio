@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>James David Apit | Portfolio</title>
+  <meta name="description" content="Personal portfolio of James David Apit, BS Information Technology student: skills, projects, education and contact details.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="nav__brand" href="#home" data-field="brand">Portfolio</a>
+
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
+        <span class="nav__toggle-bar" aria-hidden="true"></span>
+        <span class="visually-hidden">Menu</span>
+      </button>
+
+      <ul class="nav__menu" id="nav-menu">
+        <li><a class="nav__link" href="#home">Home</a></li>
+        <li><a class="nav__link" href="#about">About</a></li>
+        <li><a class="nav__link" href="#skills">Skills</a></li>
+        <li><a class="nav__link" href="#projects">Projects</a></li>
+        <li><a class="nav__link" href="#education">Education</a></li>
+        <li><a class="nav__link" href="#contact">Contact</a></li>
+      </ul>
+
+      <button class="theme-toggle" type="button" aria-pressed="false">
+        <span class="theme-toggle__icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Toggle dark mode</span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="status container" id="status" role="status" aria-live="polite">
+      <p class="status__loading"><span class="spinner" aria-hidden="true"></span> Loading portfolio&hellip;</p>
+    </section>
+
+    <section class="hero" id="home" aria-labelledby="hero-name" hidden>
+      <div class="container hero__inner">
+        <figure class="hero__photo" id="hero-photo"></figure>
+        <div class="hero__text">
+          <p class="hero__role" id="hero-role"></p>
+          <h1 class="hero__name" id="hero-name"></h1>
+          <p class="hero__tagline" id="hero-tagline"></p>
+          <p class="button-group" id="hero-actions"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="about-title" hidden>
+      <div class="container">
+        <h2 class="section__title" id="about-title">About Me</h2>
+        <div class="about" id="about-content"></div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="skills" aria-labelledby="skills-title" hidden>
+      <div class="container">
+        <h2 class="section__title" id="skills-title">Skills</h2>
+        <div class="skills-grid" id="skills-list"></div>
+      </div>
+    </section>
+
+    <section class="section" id="projects" aria-labelledby="projects-title" hidden>
+      <div class="container">
+        <h2 class="section__title" id="projects-title">Projects</h2>
+        <form class="project-tools" id="project-tools" role="search" aria-label="Filter projects">
+          <label class="visually-hidden" for="project-search">Search projects</label>
+          <input class="project-search" id="project-search" type="search" placeholder="Search projects or technologies" autocomplete="off">
+          <div class="filter-group button-group" id="project-filters" role="group" aria-label="Filter by category"></div>
+        </form>
+        <p class="projects-empty" id="projects-empty" hidden>No projects match your search.</p>
+        <div class="projects-grid" id="projects-list"></div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="education" aria-labelledby="education-title" hidden>
+      <div class="container">
+        <h2 class="section__title" id="education-title">Education</h2>
+        <ol class="timeline" id="education-list"></ol>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-title" hidden>
+      <div class="container contact">
+        <h2 class="section__title" id="contact-title">Contact</h2>
+        <address class="contact__body" id="contact-content"></address>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p id="footer-text"></p>
+      <ul class="social-list" id="footer-social" aria-label="Social profiles"></ul>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top" hidden>
+    <span aria-hidden="true">&uarr;</span>
+  </button>
+</body>
+</html>
