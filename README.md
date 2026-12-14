@@ -41,13 +41,16 @@ No frameworks, libraries or CDN files are used.
 
 1. **Mobile hamburger menu**: a real `<button>` with `aria-expanded`. It closes on link click, on Escape and on a click outside the menu.
 2. **Dark/light mode toggle**: follows the system `prefers-color-scheme` setting by default and saves your choice in `localStorage`.
-3. **Project filter and search**: category buttons are generated from the unique `category` values in the JSON, and a search box matches titles, descriptions and technologies.
+3. **Project filter and search**: category buttons (with a count for each) are generated from the unique `category` values in the JSON, and a search box matches titles, descriptions and technologies. Escape clears the search, screen readers hear how many projects are shown, and the buttons hide themselves when there is only one category.
 4. **Back-to-top button**: appears after you scroll down the page.
 5. **Active navigation link**: an `IntersectionObserver` highlights the section currently in view.
+6. **Reveal on scroll**: cards fade up as they scroll into view. Content is never hidden if JavaScript fails, and the effect is off when `prefers-reduced-motion` is set.
 
 **Design and accessibility**
 
-- Light and dark palettes built on CSS variables, with a fluid type scale.
+- Maroon, cream and gold light and dark palettes built on CSS variables, with a fluid type scale and serif headings.
+- A maroon highlights band under the hero, rendered from the `stats` array in the JSON.
+- A single project is shown as a wide side-by-side card instead of a lone narrow one.
 - CSS Grid for the skills, projects and about layouts; Flexbox for the navigation, hero, buttons and tag lists.
 - Breakpoints at 900px (tablet) and 600px (mobile). Tested with no horizontal scrolling from 320px to 1366px.
 - Skip-to-content link, visible `:focus-visible` outlines, descriptive `alt` text, and smooth scrolling that turns off when `prefers-reduced-motion` is set.
@@ -66,9 +69,7 @@ Apit_James_csfv1/
 │   └── script.js
 ├── images/
 │   ├── profile.jpg
-│   ├── project1.jpg
-│   ├── project2.jpg
-│   └── project3.jpg
+│   └── unimerch.jpg
 └── screenshots/
     ├── desktop.png
     └── mobile.png
@@ -79,7 +80,7 @@ Apit_James_csfv1/
 `fetch()` does not work when `index.html` is opened directly from disk (`file://`), so serve the folder over HTTP:
 
 ```bash
-cd Apit_James_csfv1
+cd apit-james-portfolio
 python -m http.server 8000
 ```
 
@@ -102,7 +103,10 @@ Then open http://localhost:8000/ in a browser. (On some systems the command is `
    }
    ```
 
-3. Put the image in `images/` with the same file name (about 800 x 500 pixels).
+   `link` is optional: leave it as `""` and the card shows no button. Add `"linkText": "View live site"` to
+   change the button text (the default is "View on GitHub").
+
+3. Put the image in `images/` with the same file name (8:5 ratio, for example 960 x 600 pixels).
 4. Save and refresh the page. The new card appears automatically. If its `category` is new, a filter button for
    it is created too.
 
@@ -128,15 +132,15 @@ Mobile (390px):
 
 Things James must check or replace before submitting:
 
-- [ ] **Profile photo**: replace `images/profile.jpg` with a real photo (square, about 800 x 800 px, under 150 KB). Keep the same file name.
-- [ ] **Project images**: replace `images/project1.jpg`, `project2.jpg` and `project3.jpg` with real screenshots (about 800 x 500 px, under 150 KB each). Keep the same file names, and update each `imageAlt` in the JSON so it describes the real screenshot.
-- [ ] **Email**: `personalInfo.email` and `personalInfo.ctaLink` use `jamesdavid.apit@carsu.edu.ph`, which is a guess. Change both to your real address.
-- [ ] **LinkedIn URL**: `https://www.linkedin.com/in/james-david-apit` is a guess. Change it to your real profile, or remove that entry.
-- [ ] **Facebook URL**: `https://www.facebook.com/jamesdavid.apit` is a guess. Change it to your real profile.
-- [ ] **Project links**: `boarding-house-management` and `shape-color-sorter` do not exist on GitHub yet. Create those public repositories, or change the links to repositories that exist. `unimerch` is private, so make it public or change that link too; otherwise visitors get a 404.
-- [ ] **Project descriptions**: check that the three descriptions match what you actually built (your role, technologies, what was tested).
+- [x] **Profile photo**: real photo, cropped to 800 x 800 px (44 KB).
+- [x] **Project images**: a real UniMerch screenshot is in `images/unimerch.jpg`.
+- [x] **Email**: `jamesdavid.apit@carsu.edu.ph` confirmed.
+- [x] **LinkedIn**: removed (no LinkedIn profile).
+- [x] **Facebook URL**: set to `https://www.facebook.com/sant7ago`.
+- [ ] **Project links**: UniMerch has no link yet; add its live site or a public repository when there is one.
+- [x] **Project descriptions**: UniMerch technologies (TypeScript, NestJS, PostgreSQL) and role confirmed.
 - [ ] **Skills**: remove any skill you have not used, and add any that are missing.
-- [ ] **Education**: confirm the years (`2023 - Present`) and add your senior high school record if you want.
+- [ ] **Education**: senior high school added (Agusan National High School, STEM, 2022 - 2024). Check the Caraga State University start year: it says 2023, but senior high ended in 2024.
 - [ ] **About**: read the intro, background, interests and goals and reword anything that does not sound like you.
 - [ ] **Screenshots**: after replacing the images, retake `screenshots/desktop.png` and `screenshots/mobile.png` from the live site.
 

@@ -83,7 +83,22 @@ function renderHero(info) {
   byId('hero-tagline').textContent = info.tagline;
 
   const actions = byId('hero-actions');
-  actions.replaceChildren(link(info.ctaLink, info.ctaText, 'btn btn--primary'));
+  actions.replaceChildren(
+    link(info.ctaLink, info.ctaText, 'btn btn--primary'),
+    info.secondaryCtaText ? link(info.secondaryCtaLink, info.secondaryCtaText, 'btn btn--ghost') : ''
+  );
+}
+
+/** Highlights band: a short list of { value, label } pairs. */
+function renderStats(stats) {
+  const items = asArray(stats).map((stat) =>
+    el('li', { className: 'stats__item reveal' }, [
+      el('span', { className: 'stats__value', text: stat.value }),
+      el('span', { className: 'stats__label', text: stat.label })
+    ])
+  );
+  byId('stats-list').replaceChildren(...items);
+  return items.length > 0;
 }
 
 /** about may be an object {intro, background, interests[], goals} or an array of such parts. */
@@ -103,7 +118,7 @@ function renderAbout(about) {
     const interests = asArray(part.interests);
     if (interests.length) {
       cards.append(
-        el('article', { className: 'about__card' }, [
+        el('article', { className: 'about__card reveal' }, [
           el('h3', { text: 'Interests' }),
           el('ul', { className: 'tag-list' }, interests.map((item) => el('li', { className: 'tag', text: item })))
         ])
@@ -111,8 +126,8 @@ function renderAbout(about) {
     }
     const goals = asArray(part.goals);
     if (goals.length) {
-      cards.append(
-        el('article', { className: 'about__card' }, [
+      text.append(
+        el('article', { className: 'about__card reveal' }, [
           el('h3', { text: 'Goals' }),
           ...goals.map((goal) => el('p', { text: goal }))
         ])
@@ -125,7 +140,7 @@ function renderAbout(about) {
 
 function renderSkills(skills) {
   const cards = asArray(skills).map((group) =>
-    el('article', { className: 'card skill-card' }, [
+    el('article', { className: 'card skill-card reveal' }, [
       el('h3', { className: 'skill-card__title', text: group.category }),
       el('ul', { className: 'tag-list' }, asArray(group.items).map((item) => el('li', { className: 'tag', text: item })))
     ])
@@ -137,7 +152,7 @@ function renderProjects(projects) {
   const cards = asArray(projects).map((project) => {
     const technologies = asArray(project.technologies);
     const category = project.category || 'Other';
-    const card = el('article', { className: 'card project-card' }, [
+    const card = el('article', { className: 'card project-card reveal' }, [
       el('img', {
         className: 'project-card__image',
         attrs: {
@@ -155,8 +170,11 @@ function renderProjects(projects) {
         el('p', { className: 'project-card__text', text: project.description }),
         el('ul', { className: 'tag-list', attrs: { 'aria-label': 'Technologies used' } },
           technologies.map((tech) => el('li', { className: 'tag tag--small', text: tech }))),
-        link(project.link, 'View on GitHub', 'btn btn--ghost', `View ${project.title} on GitHub`)
-      ])
+        project.link
+          ? link(project.link, project.linkText || 'View on GitHub', 'btn btn--ghost',
+            `${project.linkText || 'View on GitHub'}: ${project.title}`)
+          : null
+      ].filter(Boolean))
     ]);
     card.dataset.category = category;
     card.dataset.search = [project.title, project.description, category, ...technologies].join(' ').toLowerCase();
@@ -168,7 +186,7 @@ function renderProjects(projects) {
 function renderEducation(education) {
   const items = asArray(education).map((record) =>
     el('li', { className: 'timeline__item' }, [
-      el('article', { className: 'card' }, [
+      el('article', { className: 'card reveal' }, [
         el('p', { className: 'timeline__years', text: record.years }),
         el('h3', { text: record.program }),
         el('p', { className: 'timeline__school', text: record.institution }),
@@ -204,9 +222,11 @@ function renderContact(info, socialLinks) {
   );
 }
 
-function renderFooter(info, socialLinks) {
+function renderFooter(info) {
   byId('footer-text').textContent = `© ${new Date().getFullYear()} ${info.footerText || info.fullName}`;
-  byId('footer-social').replaceChildren(...socialItems(socialLinks));
+  byId('footer-contact').replaceChildren(
+    info.email ? link(`mailto:${info.email}`, info.email, 'site-footer__link') : ''
+  );
 }
 
 /** Render every section from the loaded data object. */
@@ -219,7 +239,8 @@ function renderPortfolio(data) {
   renderProjects(data.projects);
   renderEducation(data.education);
   renderContact(info, data.socialLinks);
-  renderFooter(info, data.socialLinks);
+  renderFooter(info);
+  return { hasStats: renderStats(data.stats) };
 }
 
 /* ---------- Loading, error and retry ---------- */
@@ -266,8 +287,9 @@ async function loadPortfolio() {
       throw new Error(`Request for ${DATA_URL} failed with status ${response.status} ${response.statusText}`.trim());
     }
     const data = await response.json();
-    renderPortfolio(data);
+    const { hasStats } = renderPortfolio(data);
     setSectionsVisible(true);
+    byId('stats').hidden = !hasStats;
     byId('status').hidden = true;
     document.dispatchEvent(new CustomEvent('portfolio:rendered', { detail: data }));
   } catch (error) {
@@ -365,17 +387,21 @@ function applyProjectFilter() {
     if (visible) shown += 1;
   });
   byId('projects-empty').hidden = shown > 0;
+  byId('projects-count').textContent = `${shown} of ${cards.length} ${cards.length === 1 ? 'project' : 'projects'} shown`;
 }
 
 /** Filter buttons are built from the unique categories found in the data. */
 function buildProjectFilters(projects) {
-  const categories = ['All', ...new Set(asArray(projects).map((p) => p.category || 'Other'))];
+  const list = asArray(projects);
+  const categories = ['All', ...new Set(list.map((p) => p.category || 'Other'))];
   if (!categories.includes(projectFilter.category)) projectFilter.category = 'All';
+  const countFor = (category) =>
+    category === 'All' ? list.length : list.filter((p) => (p.category || 'Other') === category).length;
 
   const buttons = categories.map((category) => {
     const button = el('button', {
       className: 'filter-btn',
-      text: category,
+      text: `${category} (${countFor(category)})`,
       attrs: { type: 'button', 'aria-pressed': String(category === projectFilter.category) }
     });
     button.addEventListener('click', () => {
@@ -385,7 +411,10 @@ function buildProjectFilters(projects) {
     });
     return button;
   });
-  byId('project-filters').replaceChildren(...buttons);
+  const group = byId('project-filters');
+  group.replaceChildren(...buttons);
+  // With a single category the buttons would all show the same cards, so hide them.
+  group.hidden = categories.length <= 2;
   applyProjectFilter();
 }
 
@@ -396,6 +425,13 @@ function initProjectSearch() {
   input.addEventListener('input', () => {
     projectFilter.query = input.value.trim().toLowerCase();
     applyProjectFilter();
+  });
+  input.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && input.value) {
+      input.value = '';
+      projectFilter.query = '';
+      applyProjectFilter();
+    }
   });
 }
 
@@ -446,6 +482,28 @@ function initActiveNav() {
   });
 }
 
+/* ---------- Extra: reveal cards as they scroll into view ---------- */
+
+let revealObserver = null;
+
+function initReveal() {
+  const items = document.querySelectorAll('.reveal');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion || !('IntersectionObserver' in window)) return;
+  if (revealObserver) revealObserver.disconnect();
+  revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        revealObserver.unobserve(entry.target);
+      });
+    },
+    { threshold: 0 }
+  );
+  items.forEach((item) => revealObserver.observe(item));
+}
+
 /* ---------- Start up ---------- */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -460,4 +518,5 @@ document.addEventListener('DOMContentLoaded', () => {
 document.addEventListener('portfolio:rendered', (event) => {
   buildProjectFilters(event.detail.projects);
   initActiveNav();
+  initReveal();
 });

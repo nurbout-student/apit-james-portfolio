@@ -4,23 +4,27 @@
    (data-theme="dark") or when the OS prefers dark and no choice is saved.
    ========================================================================== */
 :root {
-  --color-bg: #f8fafc;
-  --color-bg-alt: #eef2f7;
+  --color-bg: #fbf7f2;
+  --color-bg-alt: #f4ebe3;
   --color-surface: #ffffff;
-  --color-text: #0f172a;
-  --color-text-muted: #475569;
-  --color-border: #d8dee8;
-  --color-primary: #1d4ed8;
-  --color-primary-hover: #1e40af;
+  --color-text: #2b1a1b;
+  --color-text-muted: #62504e;
+  --color-border: #e6d8ce;
+  --color-primary: #8b1a1f;
+  --color-primary-hover: #6b1317;
   --color-on-primary: #ffffff;
-  --color-accent: #0e7490;
-  --color-tag-bg: #e0e7ff;
-  --color-tag-text: #1e3a8a;
-  --color-focus: #f59e0b;
+  --color-accent: #8a5a0f;
+  --color-tag-bg: #f6e4e1;
+  --color-tag-text: #7a1a1f;
+  --color-focus: #d4a017;
   --color-error-bg: #fef2f2;
   --color-error-border: #b91c1c;
-  --shadow: 0 1px 2px rgb(15 23 42 / 0.06), 0 8px 24px rgb(15 23 42 / 0.08);
+  --color-footer-bg: #7a1519;
+  --color-footer-text: #f7e9e6;
+  --color-footer-rule: #d4a017;
+  --shadow: 0 1px 2px rgb(60 20 20 / 0.06), 0 8px 24px rgb(60 20 20 / 0.08);
 
+  --font-serif: Georgia, Cambria, "Times New Roman", Times, serif;
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --step--1: clamp(0.83rem, 0.8rem + 0.15vw, 0.9rem);
   --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.1rem);
@@ -40,41 +44,47 @@
 }
 
 :root[data-theme="dark"] {
-  --color-bg: #0b1120;
-  --color-bg-alt: #111a2e;
-  --color-surface: #16213a;
-  --color-text: #e2e8f0;
-  --color-text-muted: #a5b4c8;
-  --color-border: #2a3a58;
-  --color-primary: #7aa2ff;
-  --color-primary-hover: #a5c0ff;
-  --color-on-primary: #0b1120;
-  --color-accent: #5eead4;
-  --color-tag-bg: #1e2f55;
-  --color-tag-text: #c7d6ff;
-  --color-focus: #fbbf24;
+  --color-bg: #160c0d;
+  --color-bg-alt: #1f1112;
+  --color-surface: #2a1719;
+  --color-text: #f3e8e5;
+  --color-text-muted: #c8b2ad;
+  --color-border: #4a2b2e;
+  --color-primary: #f08b90;
+  --color-primary-hover: #f6b0b3;
+  --color-on-primary: #1c0a0b;
+  --color-accent: #e9b950;
+  --color-tag-bg: #3e1b1e;
+  --color-tag-text: #f7cfd1;
+  --color-focus: #e9b950;
   --color-error-bg: #2a1215;
   --color-error-border: #f87171;
+  --color-footer-bg: #5c1014;
+  --color-footer-text: #f7e9e6;
+  --color-footer-rule: #e9b950;
   --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.35);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --color-bg: #0b1120;
-    --color-bg-alt: #111a2e;
-    --color-surface: #16213a;
-    --color-text: #e2e8f0;
-    --color-text-muted: #a5b4c8;
-    --color-border: #2a3a58;
-    --color-primary: #7aa2ff;
-    --color-primary-hover: #a5c0ff;
-    --color-on-primary: #0b1120;
-    --color-accent: #5eead4;
-    --color-tag-bg: #1e2f55;
-    --color-tag-text: #c7d6ff;
-    --color-focus: #fbbf24;
+    --color-bg: #160c0d;
+    --color-bg-alt: #1f1112;
+    --color-surface: #2a1719;
+    --color-text: #f3e8e5;
+    --color-text-muted: #c8b2ad;
+    --color-border: #4a2b2e;
+    --color-primary: #f08b90;
+    --color-primary-hover: #f6b0b3;
+    --color-on-primary: #1c0a0b;
+    --color-accent: #e9b950;
+    --color-tag-bg: #3e1b1e;
+    --color-tag-text: #f7cfd1;
+    --color-focus: #e9b950;
     --color-error-bg: #2a1215;
     --color-error-border: #f87171;
+    --color-footer-bg: #5c1014;
+    --color-footer-text: #f7e9e6;
+    --color-footer-rule: #e9b950;
     --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.35);
   }
 }
@@ -510,8 +520,9 @@ address {
 }
 
 .hero__name {
+  font-family: var(--font-serif);
   font-size: var(--step-3);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
 }
 
 .hero__tagline {
@@ -533,6 +544,7 @@ address {
 }
 
 .section__title {
+  font-family: var(--font-serif);
   font-size: var(--step-2);
   margin-bottom: var(--space-4);
 }
@@ -577,6 +589,55 @@ address {
 
 .about__card p:last-child {
   margin-bottom: 0;
+}
+
+/* Highlights band (maroon, like the reference school site) */
+.stats {
+  background: var(--color-footer-bg);
+  color: var(--color-footer-text);
+  border-top: 4px solid var(--color-footer-rule);
+  padding-block: var(--space-5);
+}
+
+.stats__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+
+.stats__item {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.stats__item + .stats__item {
+  border-left: 1px solid color-mix(in srgb, var(--color-footer-text) 25%, transparent);
+}
+
+.stats__value {
+  font-size: var(--step-3);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--color-footer-rule);
+}
+
+.stats__label {
+  font-size: var(--step--1);
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 600px) {
+  .stats__list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stats__item + .stats__item {
+    border-left: 0;
+  }
 }
 
 /* Skills: responsive Grid */
@@ -645,6 +706,29 @@ address {
   aspect-ratio: 8 / 5;
   object-fit: cover;
   border-bottom: 1px solid var(--color-border);
+}
+
+/* A single project gets a wide, side-by-side card instead of a lone narrow one. */
+@media (min-width: 761px) {
+  .projects-grid:has(> .project-card:only-child) {
+    grid-template-columns: 1fr;
+  }
+
+  .project-card:only-child {
+    flex-direction: row;
+  }
+
+  .project-card:only-child .project-card__image {
+    width: 55%;
+    flex-shrink: 0;
+    border-bottom: 0;
+    border-right: 1px solid var(--color-border);
+  }
+
+  .project-card:only-child .project-card__body {
+    justify-content: center;
+    padding: var(--space-5);
+  }
 }
 
 .project-card__body {
@@ -799,9 +883,9 @@ address {
 /* Footer */
 .site-footer {
   padding-block: var(--space-5);
-  border-top: 1px solid var(--color-border);
-  background: var(--color-bg-alt);
-  color: var(--color-text-muted);
+  border-top: 4px solid var(--color-footer-rule);
+  background: var(--color-footer-bg);
+  color: var(--color-footer-text);
   font-size: var(--step--1);
 }
 
@@ -811,6 +895,15 @@ address {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
+}
+
+.site-footer__link {
+  color: var(--color-footer-text);
+  font-weight: 600;
+}
+
+.site-footer__link:hover {
+  color: var(--color-footer-rule);
 }
 
 .site-footer p {
@@ -945,6 +1038,20 @@ address {
 /* ==========================================================================
    Reduced motion
    ========================================================================== */
+/* Reveal on scroll */
+/* Content is always visible; it only plays a short fade-up when it scrolls in.
+   If JavaScript or the observer never runs, nothing stays hidden. */
+.reveal.is-visible {
+  animation: reveal-up 0.5s ease both;
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

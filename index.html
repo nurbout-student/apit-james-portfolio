@@ -54,6 +54,12 @@
       </div>
     </section>
 
+    <section class="stats" id="stats" aria-label="Highlights" hidden>
+      <div class="container">
+        <ul class="stats__list" id="stats-list"></ul>
+      </div>
+    </section>
+
     <section class="section" id="about" aria-labelledby="about-title" hidden>
       <div class="container">
         <h2 class="section__title" id="about-title">About Me</h2>
@@ -76,6 +82,7 @@
           <input class="project-search" id="project-search" type="search" placeholder="Search projects or technologies" autocomplete="off">
           <div class="filter-group button-group" id="project-filters" role="group" aria-label="Filter by category"></div>
         </form>
+        <p class="visually-hidden" id="projects-count" aria-live="polite"></p>
         <p class="projects-empty" id="projects-empty" hidden>No projects match your search.</p>
         <div class="projects-grid" id="projects-list"></div>
       </div>
@@ -99,7 +106,7 @@
   <footer class="site-footer">
     <div class="container site-footer__inner">
       <p id="footer-text"></p>
-      <ul class="social-list" id="footer-social" aria-label="Social profiles"></ul>
+      <p class="site-footer__contact" id="footer-contact"></p>
     </div>
   </footer>
 
