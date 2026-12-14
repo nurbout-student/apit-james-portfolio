@@ -69,7 +69,15 @@ Apit_James_csfv1/
 │   └── script.js
 ├── images/
 │   ├── profile.jpg
-│   └── unimerch.jpg
+│   ├── project1.jpg      (UniMerch)
+│   ├── project2.jpg      (tambong)
+│   ├── project3.jpg      (calculator)
+│   └── favicon.svg
+├── projects/
+│   └── calculator/       (live demo of the calculator lab exercise)
+│       ├── index.html
+│       ├── style.css
+│       └── script.js
 └── screenshots/
     ├── desktop.png
     └── mobile.png
@@ -133,11 +141,11 @@ Mobile (390px):
 Things James must check or replace before submitting:
 
 - [x] **Profile photo**: real photo, cropped to 800 x 800 px (44 KB).
-- [x] **Project images**: a real UniMerch screenshot is in `images/unimerch.jpg`.
+- [x] **Project images**: real screenshots of UniMerch, tambong and the calculator are in `images/project1.jpg` to `project3.jpg`.
 - [x] **Email**: `jamesdavid.apit@carsu.edu.ph` confirmed.
 - [x] **LinkedIn**: removed (no LinkedIn profile).
 - [x] **Facebook URL**: set to `https://www.facebook.com/sant7ago`.
-- [ ] **Project links**: UniMerch has no link yet; add its live site or a public repository when there is one.
+- [ ] **Project links**: tambong links to its live site and the calculator to `projects/calculator/`. UniMerch still has no link; the spec requires one for every project.
 - [x] **Project descriptions**: UniMerch technologies (TypeScript, NestJS, PostgreSQL) and role confirmed.
 - [ ] **Skills**: remove any skill you have not used, and add any that are missing.
 - [ ] **Education**: senior high school added (Agusan National High School, STEM, 2022 - 2024). Check the Caraga State University start year: it says 2023, but senior high ended in 2024.

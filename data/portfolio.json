@@ -39,7 +39,7 @@
   ],
   "stats": [
     {
-      "value": "22",
+      "value": "23",
       "label": "Skills and tools"
     },
     {
@@ -100,6 +100,7 @@
       "category": "Multimedia",
       "items": [
         "Video Editing (CapCut)",
+        "Video Editing (DaVinci Resolve)",
         "Image Editing (Canva)"
       ]
     }
@@ -122,7 +123,7 @@
     {
       "title": "UniMerch: Campus Merchandise Pre-Order System",
       "description": "A pre-order store for official Caraga State University merchandise. Students order and pay through GCash or Maya, then pick up their items on campus. I worked on the REST API and database design in a two-person team.",
-      "image": "images/unimerch.jpg",
+      "image": "images/project1.jpg",
       "imageAlt": "UniMerch home page with a green and gold hero reading 'Wear your pride. Support your university.' and Shop Now and Learn More buttons",
       "technologies": [
         "TypeScript",
@@ -131,6 +132,34 @@
       ],
       "link": "",
       "category": "Full-Stack"
+    },
+    {
+      "title": "tambong: University Attendance Platform",
+      "description": "A web-based attendance platform for the university. Students sign in with their student number and staff with their email. I contributed as QA and tester: I tested the app's features and reported bugs to the development team.",
+      "image": "images/project2.jpg",
+      "imageAlt": "Sign-in page of tambong, a university attendance platform, with fields for student number or staff email and password and a green Sign In button",
+      "technologies": [
+        "Vue",
+        "Vercel",
+        "QA Testing"
+      ],
+      "link": "https://attendance-system-vue-silk.vercel.app/",
+      "linkText": "View live site",
+      "category": "QA & Testing"
+    },
+    {
+      "title": "LCD-Style Calculator (Lab Exercise)",
+      "description": "A laboratory exercise for my web development class: a retro LCD-style calculator with basic arithmetic, percent, square root, sign change and memory keys (M+, M−, MRC). It also works with the keyboard and shows \"Error\" for invalid results such as dividing by zero.",
+      "image": "images/project3.jpg",
+      "imageAlt": "Red retro calculator labelled LCD-1110 with a green LCD display showing 0, memory keys and number keys",
+      "technologies": [
+        "HTML5",
+        "CSS3",
+        "JavaScript"
+      ],
+      "link": "projects/calculator/",
+      "linkText": "Try it live",
+      "category": "Class Exercise"
     }
   ]
 }
