@@ -150,7 +150,7 @@ Things James must check or replace before submitting:
 - [ ] **Skills**: remove any skill you have not used, and add any that are missing.
 - [ ] **Education**: senior high school added (Agusan National High School, STEM, 2022 - 2024). Check the Caraga State University start year: it says 2023, but senior high ended in 2024.
 - [ ] **About**: read the intro, background, interests and goals and reword anything that does not sound like you.
-- [ ] **Screenshots**: after replacing the images, retake `screenshots/desktop.png` and `screenshots/mobile.png` from the live site.
+- [x] **Screenshots**: `screenshots/desktop.png` (1366px) and `screenshots/mobile.png` (390px) were captured from the live GitHub Pages site. Retake them if the content changes again.
 
 ## Author
 
