@@ -148,7 +148,7 @@ Things James must check or replace before submitting:
 - [ ] **Project links**: tambong links to its live site and the calculator to `projects/calculator/`. UniMerch still has no link; the spec requires one for every project.
 - [x] **Project descriptions**: UniMerch technologies (TypeScript, NestJS, PostgreSQL) and role confirmed.
 - [ ] **Skills**: remove any skill you have not used, and add any that are missing.
-- [ ] **Education**: senior high school added (Agusan National High School, STEM, 2022 - 2024). Check the Caraga State University start year: it says 2023, but senior high ended in 2024.
+- [x] **Education**: Caraga State University (2024 - Present) and Agusan National High School, STEM (2022 - 2024).
 - [ ] **About**: read the intro, background, interests and goals and reword anything that does not sound like you.
 - [x] **Screenshots**: `screenshots/desktop.png` (1366px) and `screenshots/mobile.png` (390px) were captured from the live GitHub Pages site. Retake them if the content changes again.
 
