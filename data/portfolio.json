@@ -39,11 +39,11 @@
   ],
   "stats": [
     {
-      "value": "20",
-      "label": "Technologies I've worked with"
+      "value": "22",
+      "label": "Skills and tools"
     },
     {
-      "value": "4",
+      "value": "5",
       "label": "Skill areas"
     },
     {
@@ -94,6 +94,13 @@
         "Figma",
         "Cisco Packet Tracer",
         "Linux command line"
+      ]
+    },
+    {
+      "category": "Multimedia",
+      "items": [
+        "Video Editing (CapCut)",
+        "Image Editing (Canva)"
       ]
     }
   ],
